@@ -542,3 +542,226 @@ button {
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
+
+/* ===== Wallet Widget ===================================================== */
+.wallet-widget {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wallet-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  transition: border-color 0.2s;
+}
+.wallet-info:hover {
+  border-color: var(--color-accent-hover);
+}
+
+.wallet-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.network-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.network-ok   { background: var(--color-success); }
+.network-warn { background: var(--color-warning); }
+
+.wallet-address {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+.wallet-balance {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.wallet-chevron {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+}
+
+/* ─── Dropdown ───────────────────────────────────────────────────────── */
+.wallet-dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  min-width: 180px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-1);
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.wallet-picker {
+  position: relative;
+}
+
+.wallet-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.wallet-option:hover {
+  background: var(--color-bg-elevated);
+  text-decoration: none;
+}
+
+.wallet-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Disconnect button ──────────────────────────────────────────────── */
+.btn-disconnect {
+  color: var(--color-error);
+  width: 100%;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.btn-disconnect:hover {
+  background: rgba(248, 81, 73, 0.1);
+}
+
+/* ─── Switch to Base button ──────────────────────────────────────────── */
+.btn-warning {
+  background: transparent;
+  border: 1px solid var(--color-warning);
+  color: var(--color-warning);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-warning:hover {
+  background: rgba(210, 153, 34, 0.1);
+}
+
+/* ─── Error message ──────────────────────────────────────────────────── */
+.wallet-error {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  background: rgba(248, 81, 73, 0.1);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  z-index: 101;
+  max-width: 280px;
+}
+
+/* ===== WalletConnect Modal ============================================== */
+.wc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wc-modal {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  width: 320px;
+  text-align: center;
+  position: relative;
+  box-shadow: var(--shadow-md);
+}
+
+.wc-modal h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-xl);
+}
+
+.wc-modal p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0 0 var(--space-4);
+}
+
+.wc-modal-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  line-height: 1;
+  padding: var(--space-1);
+}
+.wc-modal-close:hover {
+  color: var(--color-text);
+}
+
+.wc-qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wc-qr-placeholder canvas {
+  border-radius: var(--radius-sm);
+}
+
+.wc-uri-text {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  word-break: break-all;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.wc-loading {
+  color: var(--color-text-muted);
+}

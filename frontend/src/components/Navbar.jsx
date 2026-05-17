@@ -1,4 +1,5 @@
 import { navigate, isActive } from '../lib/router.js'
+import { ConnectWallet } from './ConnectWallet.jsx'
 
 const navLinks = [
   { path: '/',        label: 'Home' },
@@ -38,10 +39,7 @@ export function Navbar() {
         </nav>
 
         <div class="navbar__actions">
-          {/* Wallet connect button — placeholder for future feature work */}
-          <button class="btn btn-primary connect-btn" disabled>
-            Connect Wallet
-          </button>
+          <ConnectWallet />
         </div>
       </div>
     </header>
