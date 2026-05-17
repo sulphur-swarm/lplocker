@@ -1,0 +1,3 @@
+[test]
+# Only look for test files in the project directories, not in lib/
+root = "./test"
