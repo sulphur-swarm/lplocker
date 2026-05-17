@@ -1,0 +1,12 @@
+{
+  "name": "lplocker",
+  "version": "0.1.0",
+  "description": "Immutable LP Locker smart contract for Base L2",
+  "scripts": {
+    "build": "forge build",
+    "check": "forge build",
+    "test": "forge test",
+    "test:ci": "forge test --profile ci"
+  },
+  "devDependencies": {}
+}
