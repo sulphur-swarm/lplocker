@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from 'preact/hooks'
-import { isAddress, parseUnits, formatUnits } from 'viem'
+import { isAddress, parseUnits, formatUnits, createWalletClient, custom } from 'viem'
+import { base } from 'viem/chains'
 import { address, isConnected, provider, isOnBase, switchToBase } from '../lib/wallet.js'
-import { publicClient, createViemWalletClient } from '../lib/viemClients.js'
+import { publicClient } from '../lib/viem.js'
 import { useTokenInfo } from '../hooks/useTokenInfo.js'
 import { TransactionStatus } from '../components/TransactionStatus.jsx'
-import { ERC20_ABI, LOCKER_ABI } from '../lib/abi.js'
-import { LOCKER_ADDRESS, LOCK_FEE, MIN_LOCK_DAYS } from '../lib/config.js'
+import { ERC20_ABI, LOCKER_ABI, getLockerAddress, getLockerAddressSync } from '../lib/abi.js'
+import { LOCK_FEE, MIN_LOCK_DAYS, EXPLORER_URL } from '../lib/config.js'
 import { navigate } from '../lib/router.js'
 
 // Minimum unlock date: today + MIN_LOCK_DAYS
@@ -102,12 +103,13 @@ export function CreateLock() {
       setCurrentAllowance(0n)
       return
     }
+    const lockerAddress = getLockerAddressSync()
     publicClient
       .readContract({
         address: debouncedTokenAddress,
         abi: ERC20_ABI,
         functionName: 'allowance',
-        args: [userAddress, LOCKER_ADDRESS],
+        args: [userAddress, lockerAddress],
       })
       .then(setCurrentAllowance)
       .catch(() => setCurrentAllowance(0n))
@@ -160,12 +162,13 @@ export function CreateLock() {
     setApproveError(null)
     setApproveTxHash(null)
     try {
-      const walletClient = createViemWalletClient(prov)
+      const lockerAddress = await getLockerAddress()
+      const walletClient = createWalletClient({ chain: base, transport: custom(prov) })
       const hash = await walletClient.writeContract({
         address: debouncedTokenAddress,
         abi: ERC20_ABI,
         functionName: 'approve',
-        args: [LOCKER_ADDRESS, parsedAmount],
+        args: [lockerAddress, parsedAmount],
         account: userAddress,
       })
       setApproveTxHash(hash)
@@ -186,9 +189,10 @@ export function CreateLock() {
     setLockTxHash(null)
     setLockId(null)
     try {
-      const walletClient = createViemWalletClient(prov)
+      const lockerAddress = await getLockerAddress()
+      const walletClient = createWalletClient({ chain: base, transport: custom(prov) })
       const hash = await walletClient.writeContract({
-        address: LOCKER_ADDRESS,
+        address: lockerAddress,
         abi: LOCKER_ABI,
         functionName: 'lock',
         args: [debouncedTokenAddress, parsedAmount, unlockTimestamp],
@@ -199,16 +203,18 @@ export function CreateLock() {
       const receipt = await publicClient.waitForTransactionReceipt({ hash })
       setLockStatus('confirmed')
 
-      // Try to extract lockId from the first LockCreated log
+      // Try to extract lockId from the LockCreated event log
       // LockCreated(uint256 indexed lockId, address indexed owner, ...)
       // lockId is the first indexed topic (topics[1])
       if (receipt.logs && receipt.logs.length > 0) {
-        const log = receipt.logs[0]
-        if (log?.topics?.[1]) {
-          try {
-            setLockId(BigInt(log.topics[1]))
-          } catch {
-            // lockId unavailable — not critical
+        for (const log of receipt.logs) {
+          if (log?.topics?.[1]) {
+            try {
+              setLockId(BigInt(log.topics[1]))
+              break
+            } catch {
+              // try next log
+            }
           }
         }
       }
