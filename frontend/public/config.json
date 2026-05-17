@@ -1,0 +1,11 @@
+{
+  "chainId": 8453,
+  "chainName": "Base",
+  "rpcUrls": [
+    "https://mainnet.base.org",
+    "https://base.llamarpc.com",
+    "https://rpc.ankr.com/base"
+  ],
+  "lockerAddress": "0x0000000000000000000000000000000000000000",
+  "explorerUrl": "https://basescan.org"
+}
