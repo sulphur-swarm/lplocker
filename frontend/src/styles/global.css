@@ -103,11 +103,16 @@ button {
   transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .btn-primary {
   background-color: var(--color-accent);
   color: #fff;
 }
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background-color: var(--color-accent-hover);
 }
 
@@ -116,7 +121,7 @@ button {
   color: var(--color-text);
   border: 1px solid var(--color-border);
 }
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   border-color: var(--color-accent);
 }
 
@@ -125,9 +130,14 @@ button {
   color: var(--color-text-muted);
   border: 1px solid var(--color-border);
 }
-.btn-ghost:hover {
+.btn-ghost:hover:not(:disabled) {
   color: var(--color-text);
   border-color: var(--color-text-muted);
+}
+
+.btn-small {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
 }
 
 /* ===== Card ===== */
@@ -398,9 +408,58 @@ button {
   width: 100%;
 }
 
+/* ── Form inputs ─────────────────────────────────────────────────────── */
+.form-input {
+  width: 100%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-accent-hover);
+}
+
+.form-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-input--error {
+  border-color: var(--color-error);
+}
+
+.form-input-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.form-input-row .form-input {
+  flex: 1;
+}
+
+/* ── Form feedback ───────────────────────────────────────────────────── */
 .form-hint {
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.form-hint--error {
+  color: var(--color-error);
+}
+
+.form-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
   margin-top: var(--space-1);
 }
 
@@ -414,6 +473,67 @@ button {
   padding: var(--space-3);
 }
 
+/* ── Token info display ──────────────────────────────────────────────── */
+.token-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-success);
+  font-size: var(--font-size-sm);
+}
+
+.token-info__name {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.token-info__symbol {
+  color: var(--color-text-muted);
+}
+
+.token-info__balance {
+  margin-left: auto;
+  font-size: var(--font-size-xs);
+  color: var(--color-accent-hover);
+}
+
+/* ── Fee display ─────────────────────────────────────────────────────── */
+.fee-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+}
+
+.fee-display__label {
+  color: var(--color-text-muted);
+}
+
+.fee-display__value {
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--color-text);
+}
+
+/* ── Connect / network-warning prompts ───────────────────────────────── */
+.create-connect-prompt,
+.create-network-warning {
+  text-align: center;
+  padding: var(--space-8);
+}
+
+.create-connect-prompt__text,
+.create-network-warning__text {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* ===== Summary ===== */
 .summary-row {
   display: flex;
   justify-content: space-between;
@@ -426,6 +546,87 @@ button {
 
 .summary-label { color: var(--color-text-muted); }
 .summary-value { font-weight: 600; font-family: var(--font-mono); }
+
+/* ===== Transaction Status ===== */
+.tx-status {
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.tx-status--pending {
+  background: rgba(210, 153, 34, 0.1);
+  border: 1px solid rgba(210, 153, 34, 0.4);
+  color: var(--color-warning);
+}
+
+.tx-status--confirmed {
+  background: rgba(63, 185, 80, 0.1);
+  border: 1px solid rgba(63, 185, 80, 0.4);
+  color: var(--color-success);
+}
+
+.tx-status--error {
+  background: rgba(248, 81, 73, 0.1);
+  border: 1px solid rgba(248, 81, 73, 0.4);
+  color: var(--color-error);
+}
+
+.tx-status__pending {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tx-status__spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: tx-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes tx-spin {
+  to { transform: rotate(360deg); }
+}
+
+.tx-status__confirmed,
+.tx-status__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tx-status__icon {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tx-status__link {
+  color: inherit;
+  text-decoration: underline;
+  margin-left: auto;
+  font-size: var(--font-size-xs);
+}
+
+.tx-status__lock-id {
+  width: 100%;
+  margin-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+.tx-status__view-btn {
+  font-size: var(--font-size-xs);
+  padding: var(--space-1) var(--space-2);
+}
 
 /* ===== Browse Locks Page ===== */
 .browse-filters {

@@ -7,7 +7,7 @@ export const LOCKER_ABI = [
   {
     name: 'lock',
     type: 'function',
-    stateMutability: 'nonpayable',
+    stateMutability: 'payable',
     inputs: [
       { name: 'token', type: 'address' },
       { name: 'amount', type: 'uint256' },
@@ -62,10 +62,23 @@ export const LOCKER_ABI = [
     ],
     outputs: [],
   },
+
+  // ─── Events ───────────────────────────────────────────────────────────────
+  {
+    name: 'LockCreated',
+    type: 'event',
+    inputs: [
+      { name: 'lockId', type: 'uint256', indexed: true },
+      { name: 'owner', type: 'address', indexed: true },
+      { name: 'token', type: 'address', indexed: false },
+      { name: 'amount', type: 'uint256', indexed: false },
+      { name: 'unlockTimestamp', type: 'uint256', indexed: false },
+    ],
+  },
 ]
 
 /**
- * ERC-20 minimal ABI for token metadata reads.
+ * ERC-20 minimal ABI for token metadata reads, balance, and approval.
  */
 export const ERC20_ABI = [
   {
@@ -88,6 +101,33 @@ export const ERC20_ABI = [
     stateMutability: 'view',
     inputs: [],
     outputs: [{ type: 'uint8' }],
+  },
+  {
+    name: 'balanceOf',
+    type: 'function',
+    stateMutability: 'view',
+    inputs: [{ name: 'account', type: 'address' }],
+    outputs: [{ type: 'uint256' }],
+  },
+  {
+    name: 'allowance',
+    type: 'function',
+    stateMutability: 'view',
+    inputs: [
+      { name: 'owner', type: 'address' },
+      { name: 'spender', type: 'address' },
+    ],
+    outputs: [{ type: 'uint256' }],
+  },
+  {
+    name: 'approve',
+    type: 'function',
+    stateMutability: 'nonpayable',
+    inputs: [
+      { name: 'spender', type: 'address' },
+      { name: 'amount', type: 'uint256' },
+    ],
+    outputs: [{ type: 'bool' }],
   },
 ]
 
