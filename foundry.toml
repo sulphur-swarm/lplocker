@@ -1,0 +1,35 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc = "0.8.26"          # Latest stable Solidity compatible with OZ v5
+optimizer = true
+optimizer_runs = 200
+
+# Base L2 chain settings
+# Mainnet chain ID: 8453
+# Testnet (Base Sepolia) chain ID: 84532
+chain_id = 8453
+
+# EVM version for Base (uses Cancun/Dencun)
+evm_version = "cancun"
+
+# Remappings for OpenZeppelin imports
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+]
+
+[profile.ci]
+# CI profile with stricter settings
+fuzz = { runs = 1000 }
+
+[rpc_endpoints]
+base = "${BASE_RPC_URL}"
+base_sepolia = "${BASE_SEPOLIA_RPC_URL}"
+
+[etherscan]
+# Basescan API for contract verification on Base mainnet
+base = { key = "${BASESCAN_API_KEY}", url = "https://api.basescan.org/api", chain = 8453 }
+base_sepolia = { key = "${BASESCAN_API_KEY}", url = "https://api-sepolia.basescan.org/api", chain = 84532 }

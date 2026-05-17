@@ -1,0 +1,13 @@
+{
+  "name": "lplocker",
+  "version": "0.1.0",
+  "description": "Immutable LP Locker smart contract for Base L2",
+  "scripts": {
+    "build": "PATH=$HOME/.foundry/bin:$PATH forge build",
+    "check": "PATH=$HOME/.foundry/bin:$PATH forge build",
+    "test": "bun test",
+    "forge:test": "PATH=$HOME/.foundry/bin:$PATH forge test",
+    "forge:test:ci": "PATH=$HOME/.foundry/bin:$PATH forge test --profile ci"
+  },
+  "devDependencies": {}
+}
