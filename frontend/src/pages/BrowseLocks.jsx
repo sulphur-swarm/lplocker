@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'preact/hooks'
+import { useState, useCallback } from 'preact/hooks'
 import { isAddress, createWalletClient, custom, parseEther } from 'viem'
 import { base } from 'viem/chains'
 import { address as walletAddress, provider as walletProvider } from '../lib/wallet.js'
@@ -7,6 +7,8 @@ import { LOCKER_ABI, getLockerAddress } from '../lib/abi.js'
 import { publicClient } from '../lib/viem.js'
 import { LockRow } from '../components/LockRow.jsx'
 import { LockDetailModal } from '../components/LockDetailModal.jsx'
+import { addToast } from '../components/Toast.jsx'
+import { useTitle } from '../lib/useTitle.js'
 
 const PAGE_SIZE = 10
 const EXTEND_FEE_WEI = parseEther('0.005')
@@ -19,6 +21,8 @@ const SEARCH_MODE = { TOKEN: 'token', OWNER: 'owner' }
  * viewing lock details, and performing owner actions (unlock, extend).
  */
 export function BrowseLocks() {
+  useTitle('Browse Locks')
+
   const [searchMode, setSearchMode] = useState(SEARCH_MODE.TOKEN)
   const [searchInput, setSearchInput] = useState('')
   const [searchError, setSearchError] = useState('')
@@ -108,10 +112,12 @@ export function BrowseLocks() {
       await publicClient.waitForTransactionReceipt({ hash })
 
       setTxStatus({ state: 'confirmed', message: '✓ Unlock confirmed! Tokens are now claimable.' })
+      addToast('Unlock confirmed! Tokens are now claimable.', 'success')
       await refreshLock(lockId)
     } catch (err) {
       const msg = err?.shortMessage || err?.message || 'Transaction failed.'
       setTxStatus({ state: 'error', message: msg })
+      addToast(`Unlock failed: ${msg}`, 'error')
     }
   }
 
@@ -144,10 +150,12 @@ export function BrowseLocks() {
       await publicClient.waitForTransactionReceipt({ hash })
 
       setTxStatus({ state: 'confirmed', message: '✓ Lock extended successfully!' })
+      addToast('Lock extended successfully!', 'success')
       await refreshLock(lockId)
     } catch (err) {
       const msg = err?.shortMessage || err?.message || 'Transaction failed.'
       setTxStatus({ state: 'error', message: msg })
+      addToast(`Extension failed: ${msg}`, 'error')
     }
   }
 

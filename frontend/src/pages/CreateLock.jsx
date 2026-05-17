@@ -8,6 +8,8 @@ import { TransactionStatus } from '../components/TransactionStatus.jsx'
 import { ERC20_ABI, LOCKER_ABI, getLockerAddress, getLockerAddressSync } from '../lib/abi.js'
 import { LOCK_FEE, MIN_LOCK_DAYS, EXPLORER_URL } from '../lib/config.js'
 import { navigate } from '../lib/router.js'
+import { addToast } from '../components/Toast.jsx'
+import { useTitle } from '../lib/useTitle.js'
 
 // Minimum unlock date: today + MIN_LOCK_DAYS
 function getMinUnlockDate() {
@@ -42,6 +44,8 @@ function parseWalletError(err) {
 }
 
 export function CreateLock() {
+  useTitle('Create Lock')
+
   // ─── Wallet state (signals read in render for reactivity) ───────────────
   const userAddress = address.value
   const connected = isConnected.value
@@ -174,9 +178,12 @@ export function CreateLock() {
       setApproveTxHash(hash)
       await publicClient.waitForTransactionReceipt({ hash })
       setApproveStatus('confirmed')
+      addToast(`${tokenInfo?.symbol || 'Token'} approval confirmed!`, 'success')
     } catch (err) {
       setApproveStatus('error')
-      setApproveError(parseWalletError(err))
+      const errMsg = parseWalletError(err)
+      setApproveError(errMsg)
+      addToast(`Approval failed: ${errMsg}`, 'error')
     }
   }
 
@@ -202,6 +209,7 @@ export function CreateLock() {
       setLockTxHash(hash)
       const receipt = await publicClient.waitForTransactionReceipt({ hash })
       setLockStatus('confirmed')
+      addToast('Lock created successfully! 🔒', 'success')
 
       // Try to extract lockId from the LockCreated event log
       // LockCreated(uint256 indexed lockId, address indexed owner, ...)
@@ -220,7 +228,9 @@ export function CreateLock() {
       }
     } catch (err) {
       setLockStatus('error')
-      setLockError(parseWalletError(err))
+      const errMsg = parseWalletError(err)
+      setLockError(errMsg)
+      addToast(`Lock failed: ${errMsg}`, 'error')
     }
   }
 
