@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "description": "Immutable LP Locker smart contract for Base L2",
   "scripts": {
-    "build": "forge build",
-    "check": "forge build",
-    "test": "forge test",
-    "test:ci": "forge test --profile ci"
+    "build": "PATH=$HOME/.foundry/bin:$PATH forge build",
+    "check": "PATH=$HOME/.foundry/bin:$PATH forge build",
+    "test": "bun test",
+    "forge:test": "PATH=$HOME/.foundry/bin:$PATH forge test",
+    "forge:test:ci": "PATH=$HOME/.foundry/bin:$PATH forge test --profile ci"
   },
   "devDependencies": {}
 }
