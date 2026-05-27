@@ -1,6 +1,6 @@
 import { getLockerAddressSync } from '../lib/abi.js'
 
-const GITHUB_URL = 'https://github.com/sulphur/lplocker'
+const GITHUB_URL = 'https://github.com/sulphur-swarm/lplocker'
 
 export function Footer() {
   const contractAddress = getLockerAddressSync()
