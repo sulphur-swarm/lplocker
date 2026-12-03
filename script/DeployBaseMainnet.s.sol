@@ -5,11 +5,18 @@ import {Script, console} from "forge-std/Script.sol";
 import {LPLocker} from "../src/LPLocker.sol";
 
 contract DeployBaseMainnet is Script {
-    function run() external returns (LPLocker locker) {
-        address feeRecipient = vm.envAddress("FEE_RECIPIENT");
-        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
+    error WrongChain(uint256 chainId);
+    error InvalidDeployer();
 
-        vm.startBroadcast(deployerPrivateKey);
+    function run() external returns (LPLocker locker) {
+        if (block.chainid != 8453) revert WrongChain(block.chainid);
+        address feeRecipient = vm.envAddress("FEE_RECIPIENT");
+        address deployer = vm.envAddress("DEPLOYER_ADDRESS");
+        if (deployer == address(0)) revert InvalidDeployer();
+
+        // Simulation needs only public addresses. For broadcast, the CLI must
+        // supply an approved external signer that controls this exact address.
+        vm.startBroadcast(deployer);
 
         locker = new LPLocker(feeRecipient);
 
